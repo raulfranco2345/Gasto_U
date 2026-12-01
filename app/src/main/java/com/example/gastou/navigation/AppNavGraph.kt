@@ -1,5 +1,8 @@
 package com.example.gastou.navigation
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,7 +68,14 @@ fun AppNavGraph(
         }
     }
 
-    NavHost(navController = navController, startDestination = startDestination) {
+    NavHost(
+        navController = navController,
+        startDestination = startDestination,
+        enterTransition = { fadeIn(tween(180)) },
+        exitTransition = { fadeOut(tween(120)) },
+        popEnterTransition = { fadeIn(tween(180)) },
+        popExitTransition = { fadeOut(tween(120)) }
+    ) {
 
         // ---------------- Autenticación ----------------
         composable(Routes.LOGIN) {
@@ -214,6 +224,7 @@ fun AppNavGraph(
             }
             ModifyBudgetScreen(
                 currentBudget = state.currentBudget,
+                spent = state.spent,
                 allocation = state.allocation,
                 onSetAllocation = vm::setAllocation,
                 selectedMonth = state.selectedMonth,

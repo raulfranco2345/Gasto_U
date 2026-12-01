@@ -40,6 +40,7 @@ fun ModifyBudgetScreen(
     onMonthSelected: (YearMonth) -> Unit,
     onSaveBudget: (Double) -> Unit,
     onNavigateBack: () -> Unit,
+    spent: Double = 0.0,
     allocation: List<Int> = com.example.gastou.domain.model.defaultAllocation,
     onSetAllocation: suspend (YearMonth, List<Int>) -> Unit = { _, _ -> }
 ) {
@@ -246,42 +247,11 @@ fun ModifyBudgetScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Alert Box
-            if (newBudget > 0) {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = GastoUBackgroundLight,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier.padding(16.dp),
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = Color(0xFFEAB308), modifier = Modifier.size(20.dp))
-                        Spacer(modifier = Modifier.width(12.dp))
-                        Column {
-                            Text("¡Equilibrio universitario!", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = GastoUGreen)
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = buildAnnotatedString {
-                                    append("Al ajustar a ")
-                                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) { append("$${String.format(Locale.US, "%,d", newBudget.toInt())}") }
-                                    append(", tu nuevo límite sugerido es de ")
-                                    withStyle(style = SpanStyle(fontWeight = FontWeight.Bold, color = GastoUGreen)) { 
-                                        append("~$${String.format(Locale.US, "%.0f", newBudget / 30)} MXN/día") 
-                                    }
-                                    append(" para los 30 días del ciclo.")
-                                },
-                                fontSize = 11.sp,
-                                color = GastoUTextDark,
-                                lineHeight = 16.sp
-                            )
-                        }
-                    }
-                }
+            if (newBudget > 0 && newBudget.isFinite()) {
+                SpendingSuggestionCard(newBudget, spent, selectedMonth)
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             // Distribution
             Row(
@@ -325,59 +295,6 @@ fun ModifyBudgetScreen(
             }
 
             Spacer(modifier = Modifier.height(24.dp))
-
-            // Daily Limit Card
-            if (newBudget > 0) {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, GastoUTextFieldBorder)
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .size(36.dp)
-                                    .clip(CircleShape)
-                                    .background(GastoUBackgroundLight),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(Icons.Outlined.MonetizationOn, contentDescription = null, tint = GastoUGreen, modifier = Modifier.size(20.dp))
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column {
-                                Text("Límite diario recomendado", fontSize = 11.sp, color = GastoUTextGray)
-                                Row(verticalAlignment = Alignment.Bottom) {
-                                    Text("~$${String.format(Locale.US, "%.2f", newBudget / 30)}", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = GastoUTextDark)
-                                    Text(" / día", fontSize = 12.sp, color = GastoUTextGray, modifier = Modifier.padding(bottom = 2.dp))
-                                }
-                            }
-                        }
-                        
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = GastoUBackgroundLight
-                        ) {
-                            Text(
-                                "Sostenible",
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = GastoUGreen,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
-                        }
-                    }
-                }
-                
-                Spacer(modifier = Modifier.height(32.dp))
-            }
 
             GastoUButton(
                 text = if (currentBudget == null) "Fijar presupuesto →" else "Guardar nuevo presupuesto →", 

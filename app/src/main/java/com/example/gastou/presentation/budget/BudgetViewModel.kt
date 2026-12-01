@@ -18,6 +18,7 @@ import java.time.YearMonth
 
 data class BudgetUiState(
     val selectedMonth: YearMonth = YearMonth.now(),
+    val spent: Double = 0.0,
     val currentBudget: Double? = null,
     val allocation: List<Int> = com.example.gastou.domain.model.defaultAllocation,
     val isSaving: Boolean = false,
@@ -36,6 +37,7 @@ private data class BudgetOperation(
 class BudgetViewModel(
     private val budgetRepository: BudgetRepository,
     private val selectedMonth: MutableStateFlow<YearMonth>,
+    private val expenseRepository: com.example.gastou.domain.repository.ExpenseRepository,
     private val settings: com.example.gastou.domain.repository.SettingsRepository
 ) : ViewModel() {
 
@@ -43,16 +45,18 @@ class BudgetViewModel(
 
     val uiState: StateFlow<BudgetUiState> = combine(
         selectedMonth.flatMapLatest { month ->
-            combine(budgetRepository.observeBudget(month), settings.allocation(month)) { amount, allocation ->
-                Triple(month, amount, allocation)
+            combine(
+                budgetRepository.observeBudget(month),
+                settings.allocation(month),
+                expenseRepository.observeExpensesOfMonth(month)
+            ) { amount, allocation, expenses ->
+                BudgetUiState(selectedMonth = month, currentBudget = amount, allocation = allocation,
+                    spent = expenses.sumOf { it.amount })
             }
         },
         operation
-    ) { (month, budget, allocation), op ->
-        BudgetUiState(
-            selectedMonth = month,
-            currentBudget = budget,
-            allocation = allocation,
+    ) { state, op ->
+        state.copy(
             isSaving = op.isSaving,
             isSaved = op.isSaved,
             message = op.message

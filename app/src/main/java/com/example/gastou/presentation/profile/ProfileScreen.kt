@@ -174,7 +174,12 @@ fun ProfileScreen(
                 Text("Cerrar sesión", color = Color(0xFFDC2626), fontWeight = FontWeight.Bold)
             }
 
-            Spacer(Modifier.height(32.dp))
+            Text(
+                text = "V${com.example.gastou.BuildConfig.VERSION_NAME}",
+                fontSize = 12.sp,
+                color = GastoUTextGray,
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 20.dp)
+            )
         }
     }
 }
