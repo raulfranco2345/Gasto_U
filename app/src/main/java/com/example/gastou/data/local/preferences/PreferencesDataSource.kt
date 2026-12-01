@@ -1,5 +1,8 @@
 package com.example.gastou.data.local.preferences
 
+import com.example.gastou.domain.model.catalogNameError
+import com.example.gastou.domain.model.defaultAllocation
+import com.example.gastou.domain.model.validAllocation
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
@@ -15,6 +18,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import kotlinx.coroutines.flow.combine
+import java.time.YearMonth
 import java.io.IOException
 
 // Una sola instancia de DataStore para toda la app
@@ -24,7 +30,40 @@ private val Context.gastoUDataStore: DataStore<Preferences> by preferencesDataSt
  * DataStore guarda datos pequeños de tipo clave-valor: la sesión (token y datos del usuario)
  * y preferencias como la biometría. Room se reserva para los registros (gastos, metas, presupuestos).
  */
+private val Context.userOptions by preferencesDataStore(name = "gastou_user_options")
+
 class PreferencesDataSource(context: Context) {
+    private val options = context.applicationContext.userOptions
+    private val optionData = options.data.catch { e ->
+        if (e is IOException) emit(emptyPreferences()) else throw e
+    }
+
+    fun names(kind: String): Flow<List<String>> = combine(session, optionData) { account, prefs ->
+        account?.let { prefs[stringSetPreferencesKey("${it.user.id}:$kind")] }.orEmpty().sorted()
+    }
+
+    suspend fun addName(kind: String, value: String) {
+        val id = session.first()?.user?.id ?: throw IOException("Sesión no disponible")
+        val key = stringSetPreferencesKey("$id:$kind")
+        options.edit { prefs ->
+            val names = prefs[key].orEmpty()
+            val name = value.trim()
+            require(catalogNameError(name, names) == null)
+            prefs[key] = names + name
+        }
+    }
+
+    fun allocation(month: YearMonth): Flow<List<Int>> = combine(session, optionData) { account, prefs ->
+        val raw = account?.let { prefs[stringPreferencesKey("${it.user.id}:budget:$month")] }
+        raw?.split(",")?.mapNotNull { it.toIntOrNull() }?.takeIf(::validAllocation) ?: defaultAllocation
+    }
+
+    suspend fun setAllocation(month: YearMonth, values: List<Int>) {
+        require(validAllocation(values))
+        val id = session.first()?.user?.id ?: throw IOException("Sesión no disponible")
+        options.edit { it[stringPreferencesKey("$id:budget:$month")] = values.joinToString(",") }
+    }
+
 
     private val dataStore = context.applicationContext.gastoUDataStore
 

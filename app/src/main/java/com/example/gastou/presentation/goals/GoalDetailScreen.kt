@@ -40,7 +40,8 @@ fun GoalDetailScreen(
     onNavigateBack: () -> Unit,
     onAddFunds: (Double, String) -> Unit,
     onMarkCompleted: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    customPaymentMethods: List<String> = emptyList()
 ) {
     val goal = uiState.selectedGoal ?: return
     
@@ -49,13 +50,7 @@ fun GoalDetailScreen(
     
     var selectedPaymentMethod by remember { mutableStateOf("Tarjeta prepago U") }
     var expandedPaymentMethod by remember { mutableStateOf(false) }
-    val paymentMethods = listOf(
-        "Tarjeta prepago U",
-        "Efectivo",
-        "Tarjeta de débito / crédito",
-        "Transferencia / SPEI / QR",
-        "Billetera digital"
-    )
+    val paymentMethods = com.example.gastou.core.ui.components.paymentMethods.map { it.id } + customPaymentMethods
 
     Scaffold(
         topBar = {

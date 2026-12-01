@@ -112,7 +112,7 @@ fun ExpenseDetailScreen(
                     
                     Spacer(modifier = Modifier.height(16.dp))
                     
-                    Text(catOption.title, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = GastoUTextDark)
+                    Text(expense.categoryId, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = GastoUTextDark)
                     if (expense.note.isNotBlank()) {
                         Text(expense.note.take(30) + if (expense.note.length > 30) "..." else "", fontSize = 12.sp, color = GastoUTextGray)
                     }
@@ -161,7 +161,7 @@ fun ExpenseDetailScreen(
                         Spacer(modifier = Modifier.width(16.dp))
                         Column {
                             Text("FECHA Y HORA", fontSize = 10.sp, color = GastoUTextLightGray, fontWeight = FontWeight.Bold)
-                            Text("${expense.date} • 2:30 PM", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = GastoUTextDark) // Added mock time to match UI
+                            Text(expense.date, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = GastoUTextDark)
                         }
                     }
 
@@ -176,7 +176,7 @@ fun ExpenseDetailScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text("CATEGORÍA", fontSize = 10.sp, color = GastoUTextLightGray, fontWeight = FontWeight.Bold)
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                Text(catOption.title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = GastoUTextDark)
+                                Text(expense.categoryId, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = GastoUTextDark)
                                 Surface(shape = RoundedCornerShape(8.dp), color = GastoUBackgroundLight) {
                                     Text("Campus", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = GastoUGreen, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
                                 }

@@ -35,9 +35,23 @@ import com.example.gastou.core.ui.theme.*
 fun SelectPaymentMethodScreen(
     currentMethod: String,
     onMethodSelected: (String) -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    customNames: List<String> = emptyList(),
+    onAddName: suspend (String) -> Unit = {}
 ) {
-    var selectedId by remember { mutableStateOf(currentMethod) }
+    var selectedId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(currentMethod) }
+
+    var creating by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val options = paymentMethods + customNames.map { name ->
+        paymentMethods.first().copy(id = name, title = name, subtitle = "Personalizado")
+    }
+    if (creating) {
+        AddCatalogNameDialog("Nuevo método de pago", options.map { it.title }, onAddName,
+            onAdded = { name ->
+                selectedId = name
+                creating = false
+            }, onDismiss = { creating = false })
+    }
 
     Scaffold(
         topBar = {
@@ -80,7 +94,7 @@ fun SelectPaymentMethodScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             // Methods List
-            paymentMethods.forEach { method ->
+            options.forEach { method ->
                 val isSelected = method.id == selectedId
                 Card(
                     modifier = Modifier
@@ -140,7 +154,7 @@ fun SelectPaymentMethodScreen(
                 shape = RoundedCornerShape(16.dp),
                 color = Color.Transparent,
                 border = androidx.compose.foundation.BorderStroke(1.dp, GastoUTextFieldBorder),
-                modifier = Modifier.fillMaxWidth().clickable { }
+                modifier = Modifier.fillMaxWidth().clickable { creating = true }
             ) {
                 Row(
                     modifier = Modifier.padding(16.dp),

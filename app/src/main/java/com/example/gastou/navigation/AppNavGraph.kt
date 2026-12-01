@@ -214,6 +214,8 @@ fun AppNavGraph(
             }
             ModifyBudgetScreen(
                 currentBudget = state.currentBudget,
+                allocation = state.allocation,
+                onSetAllocation = vm::setAllocation,
                 selectedMonth = state.selectedMonth,
                 onMonthSelected = vm::selectMonth,
                 onSaveBudget = vm::saveBudget,
@@ -262,7 +264,10 @@ fun AppNavGraph(
         composable(Routes.SELECT_CATEGORY) { entry ->
             val vm: AddExpenseViewModel = sharedViewModel(navController, entry, Routes.ADD_EXPENSE)
             val state by vm.uiState.collectAsStateWithLifecycle()
+            val customNames by vm.categories.collectAsStateWithLifecycle(initialValue = emptyList())
             SelectCategoryScreen(
+                customNames = customNames,
+                onAddName = vm::addCategory,
                 currentCategory = state.category,
                 onCategorySelected = {
                     vm.updateCategory(it)
@@ -287,7 +292,10 @@ fun AppNavGraph(
         composable(Routes.SELECT_PAYMENT_METHOD) { entry ->
             val vm: AddExpenseViewModel = sharedViewModel(navController, entry, Routes.ADD_EXPENSE)
             val state by vm.uiState.collectAsStateWithLifecycle()
+            val customNames by vm.paymentMethods.collectAsStateWithLifecycle(initialValue = emptyList())
             SelectPaymentMethodScreen(
+                customNames = customNames,
+                onAddName = vm::addPaymentMethod,
                 currentMethod = state.paymentMethod,
                 onMethodSelected = {
                     vm.updatePaymentMethod(it)
@@ -372,7 +380,9 @@ fun AppNavGraph(
             LaunchedEffect(goalId) { vm.selectGoal(goalId) }
 
             if (state.savingGoals.any { it.id == goalId }) {
+                val customMethods by vm.customPaymentMethods.collectAsStateWithLifecycle(initialValue = emptyList())
                 GoalDetailScreen(
+                    customPaymentMethods = customMethods,
                     uiState = state.copy(selectedGoalId = goalId),
                     onNavigateBack = { navController.popBackStack() },
                     onAddFunds = vm::addFundsToGoal,

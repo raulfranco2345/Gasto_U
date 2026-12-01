@@ -48,7 +48,7 @@ object AppViewModelProvider {
             )
         }
         initializer {
-            AddExpenseViewModel(container().expenseRepository)
+            AddExpenseViewModel(container().expenseRepository, container().settingsRepository)
         }
         initializer {
             val c = container()
@@ -56,11 +56,11 @@ object AppViewModelProvider {
         }
         initializer {
             val c = container()
-            GoalsViewModel(c.goalRepository, c.addFundsToGoal)
+            GoalsViewModel(c.goalRepository, c.addFundsToGoal, c.settingsRepository)
         }
         initializer {
             val c = container()
-            BudgetViewModel(c.budgetRepository, c.selectedMonth)
+            BudgetViewModel(c.budgetRepository, c.selectedMonth, c.settingsRepository)
         }
         initializer {
             val c = container()

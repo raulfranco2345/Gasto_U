@@ -158,7 +158,7 @@ fun HistoryScreen(
                                     }
                                     Spacer(modifier = Modifier.width(16.dp))
                                     Column {
-                                        Text(catOption.title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = GastoUTextDark)
+                                        Text(expense.categoryId, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = GastoUTextDark)
                                         Text(expense.date, fontSize = 12.sp, color = GastoUTextGray)
                                     }
                                 }

@@ -19,6 +19,7 @@ import java.time.YearMonth
 data class BudgetUiState(
     val selectedMonth: YearMonth = YearMonth.now(),
     val currentBudget: Double? = null,
+    val allocation: List<Int> = com.example.gastou.domain.model.defaultAllocation,
     val isSaving: Boolean = false,
     val isSaved: Boolean = false,
     val message: String? = null
@@ -34,25 +35,31 @@ private data class BudgetOperation(
 @OptIn(ExperimentalCoroutinesApi::class)
 class BudgetViewModel(
     private val budgetRepository: BudgetRepository,
-    private val selectedMonth: MutableStateFlow<YearMonth>
+    private val selectedMonth: MutableStateFlow<YearMonth>,
+    private val settings: com.example.gastou.domain.repository.SettingsRepository
 ) : ViewModel() {
 
     private val operation = MutableStateFlow(BudgetOperation())
 
     val uiState: StateFlow<BudgetUiState> = combine(
         selectedMonth.flatMapLatest { month ->
-            budgetRepository.observeBudget(month).map { month to it }
+            combine(budgetRepository.observeBudget(month), settings.allocation(month)) { amount, allocation ->
+                Triple(month, amount, allocation)
+            }
         },
         operation
-    ) { (month, budget), op ->
+    ) { (month, budget, allocation), op ->
         BudgetUiState(
             selectedMonth = month,
             currentBudget = budget,
+            allocation = allocation,
             isSaving = op.isSaving,
             isSaved = op.isSaved,
             message = op.message
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), BudgetUiState())
+
+    suspend fun setAllocation(month: YearMonth, values: List<Int>) = settings.setAllocation(month, values)
 
     fun selectMonth(month: YearMonth) {
         selectedMonth.value = month
@@ -71,13 +78,15 @@ class BudgetViewModel(
             return
         }
         operation.value = BudgetOperation(isSaving = true)
+        val month = selectedMonth.value
         viewModelScope.launch {
-            val message = when (val outcome = budgetRepository.setBudget(selectedMonth.value, amount)) {
+            val outcome = budgetRepository.setBudget(month, amount)
+            val message = when (outcome) {
                 SyncOutcome.Synced -> "Presupuesto actualizado"
                 is SyncOutcome.SavedOffline -> outcome.message
                 is SyncOutcome.Failed -> outcome.message
             }
-            operation.value = BudgetOperation(isSaved = true, message = message)
+            operation.value = BudgetOperation(isSaved = outcome !is SyncOutcome.Failed, message = message)
         }
     }
 

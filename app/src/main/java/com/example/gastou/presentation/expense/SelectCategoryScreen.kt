@@ -36,10 +36,25 @@ import com.example.gastou.core.ui.theme.*
 fun SelectCategoryScreen(
     currentCategory: String?,
     onCategorySelected: (String) -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    customNames: List<String> = emptyList(),
+    onAddName: suspend (String) -> Unit = {}
 ) {
     var searchQuery by remember { mutableStateOf("") }
-    var selectedId by remember { mutableStateOf(currentCategory) }
+    var selectedId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(currentCategory) }
+
+    var creating by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val options = defaultCategories + customNames.map { name ->
+        defaultCategories.last().copy(id = name, title = name, subtitle = "Personalizado")
+    }
+    if (creating) {
+        AddCatalogNameDialog("Nueva categoría", options.map { it.title }, onAddName,
+            onAdded = { name ->
+                selectedId = name
+                searchQuery = ""
+                creating = false
+            }, onDismiss = { creating = false })
+    }
 
     Scaffold(
         topBar = {
@@ -101,7 +116,7 @@ fun SelectCategoryScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             // Categories List
-            defaultCategories.filter { it.title.contains(searchQuery, ignoreCase = true) || it.subtitle.contains(searchQuery, ignoreCase = true) }.forEach { cat ->
+            options.filter { it.title.contains(searchQuery, ignoreCase = true) || it.subtitle.contains(searchQuery, ignoreCase = true) }.forEach { cat ->
                 val isSelected = cat.id == selectedId
                 Card(
                     modifier = Modifier
@@ -161,7 +176,7 @@ fun SelectCategoryScreen(
                 shape = RoundedCornerShape(16.dp),
                 color = Color.Transparent,
                 border = androidx.compose.foundation.BorderStroke(1.dp, GastoUTextFieldBorder),
-                modifier = Modifier.fillMaxWidth().clickable { }
+                modifier = Modifier.fillMaxWidth().clickable { creating = true }
             ) {
                 Row(
                     modifier = Modifier.padding(16.dp),

@@ -56,8 +56,14 @@ data class AddExpenseUiState(
  * valida el formulario y delega el guardado al repositorio (Room + API).
  */
 class AddExpenseViewModel(
-    private val expenseRepository: ExpenseRepository
+    private val expenseRepository: ExpenseRepository,
+    private val settings: com.example.gastou.domain.repository.SettingsRepository
 ) : ViewModel() {
+
+    val categories = settings.names("category")
+    val paymentMethods = settings.names("payment")
+    suspend fun addCategory(name: String) = settings.addName("category", name)
+    suspend fun addPaymentMethod(name: String) = settings.addName("payment", name)
 
     private val _uiState = MutableStateFlow(AddExpenseUiState())
     val uiState: StateFlow<AddExpenseUiState> = _uiState.asStateFlow()

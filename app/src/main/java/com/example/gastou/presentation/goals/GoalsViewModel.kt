@@ -28,8 +28,11 @@ data class GoalsUiState(
 
 class GoalsViewModel(
     private val goalRepository: GoalRepository,
-    private val addFundsToGoal: AddFundsToGoalUseCase
+    private val addFundsToGoal: AddFundsToGoalUseCase,
+    settings: com.example.gastou.domain.repository.SettingsRepository
 ) : ViewModel() {
+
+    val customPaymentMethods = settings.names("payment")
 
     private val _selectedGoalId = MutableStateFlow<String?>(null)
     private val _message = MutableStateFlow<String?>(null)

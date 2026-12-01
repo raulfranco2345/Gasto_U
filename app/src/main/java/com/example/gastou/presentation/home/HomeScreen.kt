@@ -42,6 +42,9 @@ import java.util.Locale
 import androidx.compose.ui.platform.LocalContext
 import android.content.Intent
 
+private val knownChartCategories = com.example.gastou.core.ui.components.defaultCategories.dropLast(1).map { it.id }.toSet()
+
+
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun HomeScreen(
@@ -259,7 +262,7 @@ fun HomeScreen(
                             val catLeisureSum = categorySums["Ocio y Salidas"] ?: 0.0
                             val catHealthSum = categorySums["Salud y Bienestar"] ?: 0.0
                             val catSavingsSum = categorySums["Ahorro e Inversión"] ?: 0.0
-                            val catOtherSum = categorySums["Otros / Imprevistos"] ?: 0.0
+                            val catOtherSum = categorySums.filterKeys { key -> key !in knownChartCategories }.values.sum()
                             
                             if (catFoodSum > 0) LegendItem(color = CatFood, title = "Comida", percentage = "${((catFoodSum/totalSpent)*100).toInt()}%")
                             if (catTransportSum > 0) { Spacer(modifier = Modifier.height(8.dp)); LegendItem(color = CatTransport, title = "Transporte", percentage = "${((catTransportSum/totalSpent)*100).toInt()}%") }
@@ -433,7 +436,7 @@ fun DonutChart(expenses: List<Expense>) {
             Pair(CatLeisure, categorySums["Ocio y Salidas"] ?: 0.0),
             Pair(CatHealth, categorySums["Salud y Bienestar"] ?: 0.0),
             Pair(CatSavings, categorySums["Ahorro e Inversión"] ?: 0.0),
-            Pair(CatOther, categorySums["Otros / Imprevistos"] ?: 0.0)
+            Pair(CatOther, categorySums.filterKeys { key -> key !in knownChartCategories }.values.sum())
         )
         
         var currentAngle = -90f

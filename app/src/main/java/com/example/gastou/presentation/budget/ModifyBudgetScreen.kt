@@ -39,11 +39,18 @@ fun ModifyBudgetScreen(
     selectedMonth: YearMonth,
     onMonthSelected: (YearMonth) -> Unit,
     onSaveBudget: (Double) -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    allocation: List<Int> = com.example.gastou.domain.model.defaultAllocation,
+    onSetAllocation: suspend (YearMonth, List<Int>) -> Unit = { _, _ -> }
 ) {
     // Se reinicia cuando llega el presupuesto guardado (Room) o cuando cambia el mes
-    var newBudget by remember(currentBudget) { mutableStateOf(currentBudget ?: 0.0) }
-    var textValue by remember(currentBudget) { mutableStateOf(if (newBudget > 0) newBudget.toInt().toString() else "") }
+    var newBudget by remember(selectedMonth, currentBudget) { mutableStateOf(currentBudget ?: 0.0) }
+    var textValue by remember(selectedMonth, currentBudget) { mutableStateOf(if (newBudget > 0) newBudget.toInt().toString() else "") }
+
+    var editing by androidx.compose.runtime.saveable.rememberSaveable(selectedMonth) { mutableStateOf(false) }
+    if (editing) {
+        AllocationDialog(allocation, { onSetAllocation(selectedMonth, it) }, { editing = false })
+    }
 
     Scaffold(
         topBar = {
@@ -283,10 +290,10 @@ fun ModifyBudgetScreen(
                 verticalAlignment = Alignment.Bottom
             ) {
                 Column {
-                    Text("Distribución inteligente", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = GastoUTextDark)
-                    Text("Calculado a partir de tus gastos habituales", fontSize = 12.sp, color = GastoUTextLightGray)
+                    Text("Distribución del presupuesto", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = GastoUTextDark)
+                    Text("Porcentajes asignados para este mes", fontSize = 12.sp, color = GastoUTextLightGray)
                 }
-                Text("Reajustar %", fontSize = 12.sp, color = GastoUGreen, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { })
+                Text("Reajustar %", fontSize = 12.sp, color = GastoUGreen, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { editing = true })
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -294,11 +301,12 @@ fun ModifyBudgetScreen(
             // Categories
             val totalBudget = if (newBudget > 0) newBudget else 0.0
             
-            CategoryProgressRow("Comida y snacks", if (totalBudget > 0) "35%" else "0%", "$${String.format(Locale.US, "%,d", (totalBudget * 0.35).toInt())} MXN", CatFood, if (totalBudget > 0) 0.35f else 0f)
-            CategoryProgressRow("Transporte", if (totalBudget > 0) "20%" else "0%", "$${String.format(Locale.US, "%,d", (totalBudget * 0.20).toInt())} MXN", CatTransport, if (totalBudget > 0) 0.2f else 0f)
-            CategoryProgressRow("Estudios / Copias", if (totalBudget > 0) "20%" else "0%", "$${String.format(Locale.US, "%,d", (totalBudget * 0.20).toInt())} MXN", CatStudy, if (totalBudget > 0) 0.2f else 0f)
-            CategoryProgressRow("Ocio y salidas", if (totalBudget > 0) "15%" else "0%", "$${String.format(Locale.US, "%,d", (totalBudget * 0.15).toInt())} MXN", CatLeisure, if (totalBudget > 0) 0.15f else 0f)
-            CategoryProgressRow("Ahorro y otros", if (totalBudget > 0) "10%" else "0%", "$${String.format(Locale.US, "%,d", (totalBudget * 0.10).toInt())} MXN", CatOther, if (totalBudget > 0) 0.1f else 0f)
+            val colors = listOf(CatFood, CatTransport, CatStudy, CatLeisure, CatOther)
+            allocation.forEachIndexed { index, percent ->
+                val amount = String.format(Locale.US, "%,.2f", totalBudget * percent / 100)
+                CategoryProgressRow(allocationLabels[index], "$percent%", "$$amount MXN",
+                    colors[index], percent / 100f)
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
