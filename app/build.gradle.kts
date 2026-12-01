@@ -17,16 +17,26 @@ android {
         applicationId = "com.example.gastou"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "26.1.1"
+        versionCode = 4
+        versionName = "26.1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
 
+    signingConfigs {
+        create("distribution") {
+            storeFile = providers.environmentVariable("GASTOU_KEYSTORE").orNull?.let { file(it) }
+            storePassword = providers.environmentVariable("GASTOU_SIGN_PASSWORD").orNull
+            keyAlias = "gastou-release"
+            keyPassword = storePassword
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("distribution")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")

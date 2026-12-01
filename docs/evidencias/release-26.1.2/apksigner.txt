@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=GastoU Release, O=GastoU, C=MX
+Signer #1 certificate SHA-256 digest: 31ba77adec95d75ffd943111a985d6720ab93926b4fd25b4add53a5e3cd5e3b6
+Signer #1 certificate SHA-1 digest: bf458165e791289cdf6d0511bc4e9fbcc418eb31
+Signer #1 certificate MD5 digest: 8ad0ac1d8c8b0769725312d87f6700cb
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: decf0abfc8578bcc2a3129f2a011a9864dabb11e4acb00cd770b13fc93a03d44
+Signer #1 public key SHA-1 digest: f4cbb3f3a49ae7bf09854533623399024164b9b3
+Signer #1 public key MD5 digest: eca782a90478bb9fc61d15d27e97a429

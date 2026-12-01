@@ -1,3 +1,3 @@
-# APK de prueba
+# Distribución de GastoU
 
-[Descargar GastoU 26.1.1 para Android](https://github.com/raulfranco2345/Gasto_U/releases/download/v26.1.1/GastoU-26.1.1.apk).
+Versión 26.1.2. Los binarios se producen con las tareas de distribución indicadas en el README principal. [Ver evidencias de compilación y firma](../docs/evidencias/release-26.1.2).

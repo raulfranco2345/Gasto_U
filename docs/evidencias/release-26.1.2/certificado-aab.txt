@@ -1,0 +1,25 @@
+Signer #1:
+
+Certificate #1:
+Owner: CN=GastoU Release, O=GastoU, C=MX
+Issuer: CN=GastoU Release, O=GastoU, C=MX
+Serial number: f262477e47fc4945
+Valid from: Tue Dec 01 04:22:08 CST 2026 until: Sat Apr 18 04:22:08 CST 2054
+Certificate fingerprints:
+	 SHA1: BF:45:81:65:E7:91:28:9C:DF:6D:05:11:BC:4E:9F:BC:C4:18:EB:31
+	 SHA256: 31:BA:77:AD:EC:95:D7:5F:FD:94:31:11:A9:85:D6:72:0A:B9:39:26:B4:FD:25:B4:AD:D5:3A:5E:3C:D5:E3:B6
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: 3072-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: 5C 31 58 E1 AD E9 F9 17   00 FD A2 A1 0C 29 11 68  \1X..........).h
+0010: 8F CC 6B D1                                        ..k.
+]
+]
+
+

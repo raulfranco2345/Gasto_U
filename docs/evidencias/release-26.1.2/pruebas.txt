@@ -1,0 +1,8 @@
+
+name                                tests failures errors
+----                                ----- -------- ------
+com.example.gastou.ExampleUnitTest  1     0        0
+com.example.gastou.SpendingPlanTest 4     0        0
+com.example.gastou.UserOptionsTest  4     0        0
+com.example.gastou.ValidatorsTest   5     0        0
+

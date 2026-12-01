@@ -1,0 +1,1 @@
+AAB verified: 1455 payload entries signed by the expected release certificate.

@@ -17,3 +17,5 @@ local.properties
 # Claves de firma locales
 *.jks
 *.keystore
+*.p12
+*.dpapi

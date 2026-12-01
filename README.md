@@ -4,7 +4,7 @@ Aplicación Android para que estudiantes universitarios controlen sus gastos, su
 
 Proyecto integrador de la materia Desarrollo de Aplicaciones Móviles — Universidad Politécnica de Chiapas.
 
-Versión de entrega **26.1.1** (`versionCode 3`). [Descargar el APK de prueba](https://github.com/raulfranco2345/Gasto_U/releases/download/v26.1.1/GastoU-26.1.1.apk) · [Ver el código de la entrega](https://github.com/raulfranco2345/Gasto_U/tree/v26.1.1).
+Versión de distribución **26.1.2** (`versionCode 4`). El APK y el Android App Bundle se firman con el certificado del equipo. La [versión de pruebas anterior](https://github.com/raulfranco2345/Gasto_U/releases/tag/v26.1.1) corresponde a la 26.1.1.
 
 ## Cambios de la entrega
 
@@ -150,7 +150,9 @@ En el plan gratuito, el servicio se duerme tras 15 minutos sin uso; la primera p
 
 ### 5. Generar el APK
 
-**Build → Build App Bundle(s) / APK(s) → Build APK(s)**. El archivo queda en `app/build/outputs/apk/debug/app-debug.apk`. Copia el APK de la versión entregada a la carpeta `apk/` o adjúntalo a un *release* de GitHub con la etiqueta de la versión (por ejemplo `v26.1.1`).
+Para compilar la entrega, configura en el proceso de compilación `GASTOU_KEYSTORE` con la ruta del almacén PKCS12 del equipo y `GASTOU_SIGN_PASSWORD` con su contraseña. El alias de firma es `gastou-release`.
+
+En Windows, ejecuta `gradlew.bat --no-configuration-cache :app:assembleRelease :app:bundleRelease`. Los archivos se generan en `app/build/outputs/apk/release/` y `app/build/outputs/bundle/release/`. Verifica el APK con `apksigner verify --verbose --print-certs` y el AAB con `jarsigner -verify`. Las huellas de los archivos y los resultados de esta entrega se conservan en [las evidencias](docs/evidencias/release-26.1.2).
 
 ### Pruebas
 
