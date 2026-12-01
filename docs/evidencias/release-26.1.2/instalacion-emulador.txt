@@ -1,0 +1,16 @@
+Emulador: emulator-5554
+Android: 17
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.example.gastou/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.example.gastou/.MainActivity
+TotalTime: 1025
+WaitTime: 1026
+Complete
+    topResumedActivity=ActivityRecord{232932179 u0 com.example.gastou/.MainActivity t14}
+
+Prueba funcional: inicio de sesión > registro > regreso a inicio de sesión. Verificada por los controles de cada pantalla.
+versionCode=4 minSdk=26 targetSdk=37
+versionName=26.1.2

@@ -1,2 +1,2 @@
-b368523c33bf09fb161e191d7f86e1d3fcdd527d9a816d800f6e48c269186d6f  GastoU-26.1.2-release.apk
-baf0f0828003162a34e180dddcf3224b22fcc33c0b3f239c71b2b6e31dca7ba3  GastoU-26.1.2-release.aab
+687fd646209281d90518e46e0dd7fb1ebcfc11dc1c686aff3b46bd9390d3e0ae  GastoU-26.1.2-release.apk
+903ec4d39a274d0284425c68ccd7e5b80cfed07f2b8f9c441bdad79578975e19  GastoU-26.1.2-release.aab

@@ -38,8 +38,7 @@ android {
         release {
             signingConfig = signingConfigs.getByName("distribution")
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }

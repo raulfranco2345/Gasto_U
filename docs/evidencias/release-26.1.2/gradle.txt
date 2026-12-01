@@ -1,5 +1,6 @@
+> Task :app:bundleReleaseResources
 > Task :app:testDebugUnitTest
 > Task :app:assembleRelease
 > Task :app:signReleaseBundle
 > Task :app:bundleRelease
-BUILD SUCCESSFUL in 1m 9s
+BUILD SUCCESSFUL in 1m 10s
