@@ -4,7 +4,13 @@ Aplicación Android para que estudiantes universitarios controlen sus gastos, su
 
 Proyecto integrador de la materia Desarrollo de Aplicaciones Móviles — Universidad Politécnica de Chiapas.
 
-Versión actual: **1.1.0** (`versionCode 2`).
+Versión de entrega **26.1.1** (`versionCode 3`). [Descargar el APK de prueba](https://github.com/raulfranco2345/Gasto_U/releases/download/v26.1.1/GastoU-26.1.1.apk) · [Ver el código de la entrega](https://github.com/raulfranco2345/Gasto_U/tree/v26.1.1).
+
+## Cambios de la entrega
+
+- El registro permite crear categorías y métodos de pago. Los catálogos personales se conservan por cuenta en el dispositivo.
+- El presupuesto permite repartir el 100 % entre cinco grupos para cada mes. La sugerencia diaria descuenta los gastos registrados y usa los días restantes.
+- El detalle del gasto muestra la fecha y la hora guardadas. El perfil incluye la versión instalada y la navegación usa transiciones breves.
 
 ## Funcionalidades
 
@@ -144,7 +150,7 @@ En el plan gratuito, el servicio se duerme tras 15 minutos sin uso; la primera p
 
 ### 5. Generar el APK
 
-**Build → Build App Bundle(s) / APK(s) → Build APK(s)**. El archivo queda en `app/build/outputs/apk/debug/app-debug.apk`. Copia el APK de la versión entregada a la carpeta `apk/` o adjúntalo a un *release* de GitHub con la etiqueta de la versión (por ejemplo `v1.1.0`).
+**Build → Build App Bundle(s) / APK(s) → Build APK(s)**. El archivo queda en `app/build/outputs/apk/debug/app-debug.apk`. Copia el APK de la versión entregada a la carpeta `apk/` o adjúntalo a un *release* de GitHub con la etiqueta de la versión (por ejemplo `v26.1.1`).
 
 ### Pruebas
 
@@ -168,13 +174,13 @@ Las capturas de pantalla de los recorridos y de las integraciones van en `docs/e
 
 ## Control de versiones
 
-- `master`: versión estable entregada.
-- `develop`: integración de funcionalidades terminadas.
-- `feature/*`: una rama por funcionalidad, que se integra a `develop` mediante Pull Request.
+- `master`: estructura de carpetas del proyecto.
+- `develop`: código integrado de la aplicación Android y de la API.
+- `feature/*`: desarrollo de funcionalidades. La integración de la unidad 3 está en `feature/integracion-u3`.
 
 ## Equipo
 
 | Integrante | Matrícula | Contribución |
 |---|---|---|
-| (nombre) | (matrícula) | (qué desarrolló) |
-| (nombre) | (matrícula) | (qué desarrolló) |
+| Eduardo Daniel Vazquez Diaz | 253462 | Frontend de la aplicación Android |
+| Francisco Raul Franco Cordova | 253393 | Backend y API REST |
